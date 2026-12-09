@@ -32,7 +32,7 @@ export const THEMES = {
     input:
       "border-[#ddd7f1] bg-white text-[#1d1535] focus:border-[#6b3fc4] focus:ring-[#6b3fc4]/20",
     priceInput:
-      "border-transparent bg-[#f6f4fd] text-[#1d1535] hover:border-[#ddd7f1] focus:border-[#6b3fc4] focus:bg-white focus:ring-[#6b3fc4]/20",
+      "border-transparent bg-[#f6f4fd] text-[#0b8f3a] hover:border-[#ddd7f1] focus:border-[#6b3fc4] focus:bg-white focus:ring-[#6b3fc4]/20",
     logo: "bg-gradient-to-br from-[#89cff0] to-[#6b3fc4] text-white",
     heading: "text-[#1d1535]",
     body: "text-[#3a3254]",
@@ -47,7 +47,9 @@ export const THEMES = {
     barTrack: "bg-[#ece8f8]",
     barFill: "bg-[#6b3fc4]",
     bullet: "bg-[#89cff0]",
-    up: "text-[#1a78b8]",
+    // Every figure is green; a loss stays rose so it never reads as a gain.
+    num: "text-[#0b8f3a]",
+    up: "text-[#0b8f3a]",
     down: "text-[#c93a5d]",
     deleteIdle: "text-[#b9b3d0] hover:text-[#c93a5d]",
     demoBadge: "border-[#6b3fc4]/25 bg-[#6b3fc4]/[0.07] text-[#54309f]",
@@ -65,6 +67,7 @@ export const THEMES = {
       tooltipText: "#3a3254",
       cash: "#d9d4ee",
       other: "#e7e3f5",
+      num: "#0b8f3a",
       palette: ["#6b3fc4", "#7cc4ee", "#9a77e0", "#4a9bd6", "#bda6ee", "#2f78b3", "#52308f", "#a9dbf6"],
     },
   },
@@ -85,7 +88,7 @@ export const THEMES = {
     input:
       "border-white/10 bg-[#0c0a15] text-[#f4f2fb] focus:border-[#9fd8f7] focus:ring-[#9fd8f7]/20",
     priceInput:
-      "border-transparent bg-white/[0.04] text-[#f4f2fb] hover:border-white/15 focus:border-[#9fd8f7] focus:bg-[#0c0a15] focus:ring-[#9fd8f7]/20",
+      "border-transparent bg-white/[0.04] text-[#39ff6a] hover:border-white/15 focus:border-[#9fd8f7] focus:bg-[#0c0a15] focus:ring-[#9fd8f7]/20",
     logo: "bg-gradient-to-br from-[#9fd8f7] to-[#8250df] text-[#0a0813]",
     heading: "text-[#f4f2fb]",
     body: "text-[#d9d5ea]",
@@ -100,8 +103,10 @@ export const THEMES = {
     barTrack: "bg-white/[0.07]",
     barFill: "bg-[#9fd8f7]",
     bullet: "bg-[#9fd8f7]",
-    up: "text-[#9fd8f7]",
-    down: "text-[#ff8fa8]",
+    // Every figure is neon green; a loss is neon rose so it never reads as a gain.
+    num: "text-[#39ff6a] [text-shadow:0_0_8px_rgba(57,255,106,0.55),0_0_22px_rgba(57,255,106,0.25)]",
+    up: "text-[#39ff6a] [text-shadow:0_0_8px_rgba(57,255,106,0.55),0_0_22px_rgba(57,255,106,0.25)]",
+    down: "text-[#ff5c85] [text-shadow:0_0_8px_rgba(255,92,133,0.5),0_0_22px_rgba(255,92,133,0.22)]",
     deleteIdle: "text-[#5e5879] hover:text-[#ff8fa8]",
     demoBadge: "border-[#8250df]/40 bg-[#8250df]/10 text-[#d3c0f7]",
     riskCard: "border-[#8250df]/30 bg-[#8250df]/[0.08]",
@@ -118,6 +123,7 @@ export const THEMES = {
       tooltipText: "#f4f2fb",
       cash: "#3a3454",
       other: "#2c2742",
+      num: "#39ff6a",
       palette: ["#9fd8f7", "#8250df", "#6fb6e8", "#b99af0", "#4f8fd0", "#d3c0f7", "#5b3fb0", "#c7e8fb"],
     },
   },

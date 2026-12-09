@@ -65,13 +65,13 @@ function Histogram({ histogram, valueAtRisk, t }) {
       })}
       <line x1={xFor(0)} x2={xFor(0)} y1="0" y2={H} strokeDasharray="2 3"
         className={`stroke-current ${t.muted}`} strokeWidth="1" />
-      <text x="0" y={H + 14} className={`fill-current ${t.faint}`} fontSize="10">
+      <text x="0" y={H + 14} className={`fill-current ${t.num}`} fontSize="10">
         {signedUsd(min)}
       </text>
-      <text x={xFor(0)} y={H + 14} textAnchor="middle" className={`fill-current ${t.faint}`} fontSize="10">
+      <text x={xFor(0)} y={H + 14} textAnchor="middle" className={`fill-current ${t.num}`} fontSize="10">
         $0
       </text>
-      <text x={W} y={H + 14} textAnchor="end" className={`fill-current ${t.faint}`} fontSize="10">
+      <text x={W} y={H + 14} textAnchor="end" className={`fill-current ${t.num}`} fontSize="10">
         {signedUsd(max)}
       </text>
     </svg>
@@ -150,32 +150,32 @@ export default function RiskPanel({ t, refreshKey }) {
             <StatTile
               label={`Value at risk, ${Math.round(confidence * 100)}%`}
               value={`${usd0.format(risk.var.monte_carlo)} (${pct(risk.var.monte_carlo_pct)})`}
-              tone={t.heading}
+              tone={t.num}
               t={t}
             />
             <StatTile
               label="Expected shortfall"
               value={`${usd0.format(risk.cvar.monte_carlo)} (${pct(risk.cvar.monte_carlo_pct)})`}
-              tone={t.heading}
+              tone={t.num}
               t={t}
             />
-            <StatTile label="Annual volatility" value={pct(risk.volatility)} tone={t.heading} t={t} />
-            <StatTile label="Beta to market" value={risk.beta.toFixed(2)} tone={t.heading} t={t} />
+            <StatTile label="Annual volatility" value={pct(risk.volatility)} tone={t.num} t={t} />
+            <StatTile label="Beta to market" value={risk.beta.toFixed(2)} tone={t.num} t={t} />
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <section className={card}>
               <h3 className={`mb-1 title ${t.heading}`}>Simulated outcomes</h3>
               <p className={`mb-4 text-xs leading-relaxed ${t.muted}`}>
-                {risk.config.simulations.toLocaleString()} simulated results over {period}. The
-                shaded bars are the worst {tailShare}: losses beyond the value at risk of{" "}
-                {usd0.format(risk.var.monte_carlo)}. Their average, {usd0.format(risk.cvar.monte_carlo)},
+                <span className={t.num}>{risk.config.simulations.toLocaleString()}</span> simulated results over {period}. The
+                shaded bars are the worst <span className={t.num}>{tailShare}</span>: losses beyond the value at risk of{" "}
+                <span className={t.num}>{usd0.format(risk.var.monte_carlo)}</span>. Their average, <span className={t.num}>{usd0.format(risk.cvar.monte_carlo)}</span>,
                 is the expected shortfall.
               </p>
               <Histogram histogram={risk.simulated.histogram} valueAtRisk={risk.var.monte_carlo} t={t} />
               <p className={`mt-3 text-xs ${t.faint}`}>
-                Closed-form check: {usd0.format(risk.var.parametric)} value at risk,{" "}
-                {usd0.format(risk.cvar.parametric)} expected shortfall.
+                Closed-form check: <span className={t.num}>{usd0.format(risk.var.parametric)}</span> value at risk,{" "}
+                <span className={t.num}>{usd0.format(risk.cvar.parametric)}</span> expected shortfall.
               </p>
             </section>
 
@@ -202,9 +202,9 @@ export default function RiskPanel({ t, refreshKey }) {
                           style={{ width: `${Math.max(2, (p.risk_contribution / barScale) * 100)}%` }}
                         />
                       </div>
-                      <div className={`w-28 shrink-0 text-right tabular-nums text-xs ${t.body}`}>
+                      <div className={`w-28 shrink-0 text-right tabular-nums text-xs ${t.num}`}>
                         {pct(p.risk_contribution)}
-                        <span className={t.faint}> / {pct(p.weight)}</span>
+                        <span className="opacity-70"> / {pct(p.weight)}</span>
                       </div>
                     </div>
                   ))}
@@ -232,7 +232,7 @@ export default function RiskPanel({ t, refreshKey }) {
                   </div>
                   <div className={`col-span-5 text-right tabular-nums text-sm sm:col-span-3 ${s.pnl < 0 ? t.down : t.up}`}>
                     {signedUsd(s.pnl)}
-                    <span className={`ml-2 text-xs ${t.muted}`}>{signedPct(s.pnl_pct)}</span>
+                    <span className="ml-2 text-xs opacity-80">{signedPct(s.pnl_pct)}</span>
                   </div>
                 </div>
               ))}

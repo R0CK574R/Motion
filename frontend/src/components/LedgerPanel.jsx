@@ -102,7 +102,7 @@ export function Positions({ t, rows, cash, model, inputBase, onChanged }) {
   const byTicker = new Map((model?.positions || []).map((p) => [p.ticker, p]));
   const invested = rows.reduce((sum, r) => sum + r.shares * r.price, 0);
   const th = `label px-2 pb-2 text-right ${t.faint}`;
-  const td = `px-2 py-2 text-right tabular-nums ${t.body}`;
+  const td = `px-2 py-2 text-right tabular-nums ${t.num}`;
 
   return (
     <section id="positions" tabIndex={-1}
@@ -116,7 +116,7 @@ export function Positions({ t, rows, cash, model, inputBase, onChanged }) {
           </p>
           <p className={`mt-3 text-sm ${t.muted}`}>
             Cash{" "}
-            <span className={`tabular-nums ${t.body}`} data-testid="cash-balance">{usd2.format(cash)}</span>
+            <span className={`tabular-nums ${t.num}`} data-testid="cash-balance">{usd2.format(cash)}</span>
           </p>
         </>
       ) : (
@@ -173,7 +173,7 @@ export function Positions({ t, rows, cash, model, inputBase, onChanged }) {
               <tr className="total-row">
                 <th scope="row" className={`px-2 py-2 text-left font-semibold ${t.ruleStrong}`}>Total</th>
                 <td className={`hidden sm:table-cell ${t.ruleStrong}`} /><td className={`hidden sm:table-cell ${t.ruleStrong}`} /><td className={t.ruleStrong} />
-                <td className={`px-2 py-2 text-right font-semibold tabular-nums ${t.ruleStrong}`}>
+                <td className={`px-2 py-2 text-right font-semibold tabular-nums ${t.ruleStrong} ${t.num}`}>
                   {usd0.format(invested + cash)}
                 </td>
                 <td className={`hidden sm:table-cell ${t.ruleStrong}`} />
@@ -321,7 +321,7 @@ export function RecordForm({ t, inputBase, onChanged }) {
         )}
 
         <div className="flex items-center justify-between gap-3">
-          <span className={`tabular-nums text-sm ${t.muted}`}>
+          <span className={`tabular-nums text-sm ${t.num}`}>
             {meta.trade && total > 0 ? `Total ${usd2.format(total)}` : " "}
           </span>
           <button
@@ -440,13 +440,13 @@ export function Activity({ t, refreshKey, onChanged, className = "" }) {
                     {describe(tx)}
                   </div>
                   <div className={`mt-0.5 flex items-baseline justify-between gap-2 text-xs ${t.faint}`}>
-                    <span>
+                    <span className={t.num}>
                       {new Date(tx.createdAt).toLocaleString(undefined, {
                         month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
                       })}
                       {tx.reversed && ", reversed"}
                     </span>
-                    <span className={`text-sm tabular-nums ${effect >= 0 ? t.up : t.body}`}>
+                    <span className={`text-sm tabular-nums ${effect >= 0 ? t.up : t.down}`}>
                       {signedUsd2(effect)}
                     </span>
                   </div>
@@ -477,7 +477,7 @@ export function Activity({ t, refreshKey, onChanged, className = "" }) {
                       <th className="py-1 text-right font-medium">Credit</th>
                     </tr>
                   </thead>
-                  <tbody className="tabular-nums">
+                  <tbody className={`tabular-nums ${t.num}`}>
                     {tx.entries.map((e, i) => (
                       <tr key={i}>
                         <td className="py-0.5 font-sans">

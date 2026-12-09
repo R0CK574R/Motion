@@ -296,7 +296,7 @@ export default function Dashboard({ theme }) {
         <section className={`mb-6 grid gap-x-10 gap-y-5 rounded-2xl border px-6 py-6 transition-colors duration-500 md:grid-cols-[auto_1fr] md:items-end ${t.card}`}>
           <div>
             <div className={`label ${t.muted}`}>Portfolio value</div>
-            <div className={`text-6xl font-semibold leading-none tracking-tighter tabular-nums sm:text-7xl ${t.heading}`}
+            <div className={`text-6xl font-semibold leading-none tracking-tighter tabular-nums sm:text-7xl ${t.num}`}
               data-testid="total-value">
               {usd0.format(model.total)}
             </div>
@@ -309,8 +309,8 @@ export default function Dashboard({ theme }) {
                 note: hasData ? signedPct(model.gainPctTotal) : "",
                 tone: hasData ? gainTone : t.muted,
               },
-              { label: "Cash", value: usd0.format(cash), note: model.total ? pct(cash / model.total) : "", tone: t.heading },
-              { label: "Positions", value: String(model.positions.length), note: "", tone: t.heading },
+              { label: "Cash", value: usd0.format(cash), note: model.total ? pct(cash / model.total) : "", tone: t.num },
+              { label: "Positions", value: String(model.positions.length), note: "", tone: t.num },
               {
                 label: "Largest holding",
                 value: hasData ? model.topName : "None yet",
@@ -322,7 +322,7 @@ export default function Dashboard({ theme }) {
                 <dt className={`label ${t.muted}`}>{item.label}</dt>
                 <dd className={`mt-0.5 text-lg font-medium tabular-nums ${item.tone}`}>
                   {item.value}
-                  {item.note && <span className={`ml-2 text-xs font-normal ${t.muted}`}>{item.note}</span>}
+                  {item.note && <span className={`ml-2 text-xs font-normal ${t.num}`}>{item.note}</span>}
                 </dd>
               </div>
             ))}
@@ -407,7 +407,7 @@ export default function Dashboard({ theme }) {
                       </Pie>
                       <Tooltip
                         formatter={(v) => usd0.format(v)}
-                        itemStyle={{ color: t.chart.tooltipText }}
+                        itemStyle={{ color: t.chart.num }}
                         contentStyle={{
                           borderRadius: 6,
                           border: `1px solid ${t.chart.tooltipBorder}`,
@@ -419,7 +419,7 @@ export default function Dashboard({ theme }) {
                     </PieChart>
                   </ResponsiveContainer>
                   <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-xl font-semibold tracking-tight">{usd0.format(model.total)}</span>
+                    <span className={`text-xl font-semibold tracking-tight ${t.num}`}>{usd0.format(model.total)}</span>
                     <span className={`text-xs ${t.muted}`}>total</span>
                   </div>
                 </div>
@@ -429,7 +429,7 @@ export default function Dashboard({ theme }) {
                       <span className="h-2.5 w-2.5 shrink-0 rounded-sm"
                         style={{ backgroundColor: colorFor(d.name, i, t.chart) }} />
                       <span className={`flex-1 truncate ${t.body}`}>{d.name}</span>
-                      <span className={`tabular-nums ${t.muted}`}>{pct(d.value / model.total)}</span>
+                      <span className={`tabular-nums ${t.num}`}>{pct(d.value / model.total)}</span>
                     </li>
                   ))}
                 </ul>

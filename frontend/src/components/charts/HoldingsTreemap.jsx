@@ -65,8 +65,8 @@ export function HoldingsTreemap({ positions, dark, format, signedPct, t, height 
                   }}
                 >
                   <div className="font-semibold">{d.name}</div>
-                  <div>{format(d.size)}</div>
-                  <div>
+                  <div className={t.num}>{format(d.size)}</div>
+                  <div className={d.gainPct < 0 ? t.down : t.num}>
                     {signedPct(d.gainPct)}
                   </div>
                 </div>
@@ -118,8 +118,9 @@ function Tile(props) {
           x={x + width / 2}
           y={y + height / 2 + 14}
           textAnchor="middle"
-          fill={text}
-          fillOpacity={0.85}
+          fill={dark ? (gainPct < 0 ? "#ff9db4" : "#39ff6a") : text}
+          fillOpacity={dark ? 1 : 0.85}
+          style={dark ? { textShadow: "0 0 8px rgba(57,255,106,0.45)" } : undefined}
           fontFamily="Geist Variable, system-ui, sans-serif"
           fontSize={11}
         >
