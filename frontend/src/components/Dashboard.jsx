@@ -126,6 +126,15 @@ export default function Dashboard({ theme }) {
     return slices;
   }, [view, model, analysis, hasData]);
 
+  // One thin bar across the head of the page: every position and cash, sized by value.
+  const stripe = useMemo(
+    () => [
+      ...model.positions.map((p) => ({ name: p.ticker, value: p.value })),
+      ...(model.cashVal > 0 ? [{ name: "Cash", value: model.cashVal }] : []),
+    ],
+    [model]
+  );
+
   /* ---------------- Analysis ---------------- */
   async function runAnalysis() {
     if (!hasData) return;
@@ -208,7 +217,7 @@ export default function Dashboard({ theme }) {
     ? (text) => { goTo("ask"); emit("ask", text); }
     : undefined;
 
-  const card = `rounded-lg border p-5 transition-colors duration-500 ${t.card}`;
+  const card = `rounded-2xl border p-5 transition-colors duration-500 ${t.card}`;
 
   if (loading) {
     return (
@@ -221,21 +230,18 @@ export default function Dashboard({ theme }) {
   return (
     <PageShell t={t}>
       <style>{`input::placeholder { color: ${t.placeholder}; }`}</style>
-      {/* The carved facade stays, but recedes behind the figures. */}
-      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 transition-colors duration-500"
-        style={{ background: t.veil }} />
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)}
         commands={commands} onAsk={askFromPalette} t={t} />
 
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-8">
-        <header className={`mb-6 flex items-center justify-between gap-3 rounded-lg border px-4 py-2.5 transition-colors duration-500 ${t.plaque}`}>
+        <header className={`mb-6 flex items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 transition-colors duration-500 ${t.plaque}`}>
           <div className="flex min-w-0 items-center gap-3">
-            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition-colors duration-500 ${t.logo}`}>
+            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-500 ${t.logo}`}>
               <Aperture className="h-5 w-5" strokeWidth={2.2} />
             </div>
             <div className="min-w-0">
-              <h1 className="font-serif text-xl leading-tight">Motion</h1>
+              <h1 className="text-xl font-semibold leading-tight tracking-tight">Motion</h1>
               <p className={`truncate text-xs ${t.plaqueMuted}`}>{isDemo ? "Demo session" : user?.email}</p>
             </div>
           </div>
@@ -244,7 +250,7 @@ export default function Dashboard({ theme }) {
               onClick={() => setPaletteOpen(true)}
               aria-label="Open the command palette"
               aria-keyshortcuts={IS_MAC ? "Meta+K" : "Control+K"}
-              className={`flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-sm transition ${t.ghostBtn}`}
+              className={`flex items-center gap-2 rounded-full border px-2.5 py-1.5 text-sm transition ${t.ghostBtn}`}
             >
               <Search className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Commands</span>
@@ -254,21 +260,21 @@ export default function Dashboard({ theme }) {
             </button>
             {isSubscribed && !isDemo && (
               <button onClick={openBillingPortal} disabled={billingBusy} title="Manage billing"
-                aria-label="Manage billing" className={`rounded-md border p-2 transition ${t.ghostBtn}`}>
+                aria-label="Manage billing" className={`rounded-full border p-2 transition ${t.ghostBtn}`}>
                 <CreditCard className="h-3.5 w-3.5" />
               </button>
             )}
             <ThemeToggle mode={mode} setMode={setMode} resolved={resolved} t={t} />
             <button onClick={logout} title={isDemo ? "Exit demo" : "Sign out"}
               aria-label={isDemo ? "Exit demo" : "Sign out"}
-              className={`rounded-md border p-2 transition ${t.ghostBtn}`}>
+              className={`rounded-full border p-2 transition ${t.ghostBtn}`}>
               <LogOut className="h-3.5 w-3.5" />
             </button>
           </div>
         </header>
 
         {isDemo && (
-          <div className={`mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-2.5 transition-colors duration-500 ${t.demoBadge}`}>
+          <div className={`mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 transition-colors duration-500 ${t.demoBadge}`}>
             <span className="text-sm">
               You're viewing a demo portfolio. Record any trades you like. It won't affect anyone
               else, and it's cleared automatically.
@@ -280,17 +286,17 @@ export default function Dashboard({ theme }) {
         )}
 
         {loadError && (
-          <div role="alert" className={`mb-6 flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${t.errorBox}`}>
+          <div role="alert" className={`mb-6 flex items-start gap-2 rounded-2xl border px-3 py-2 text-sm ${t.errorBox}`}>
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
 
         {/* Statement head: the one large figure on the page, then the facts that qualify it. */}
-        <section className={`mb-6 grid gap-x-10 gap-y-5 rounded-lg border px-6 py-6 transition-colors duration-500 md:grid-cols-[auto_1fr] md:items-end ${t.card}`}>
+        <section className={`mb-6 grid gap-x-10 gap-y-5 rounded-2xl border px-6 py-6 transition-colors duration-500 md:grid-cols-[auto_1fr] md:items-end ${t.card}`}>
           <div>
             <div className={`label ${t.muted}`}>Portfolio value</div>
-            <div className={`font-display text-6xl leading-none tracking-tight sm:text-7xl ${t.heading}`}
+            <div className={`text-6xl font-semibold leading-none tracking-tighter tabular-nums sm:text-7xl ${t.num}`}
               data-testid="total-value">
               {usd0.format(model.total)}
             </div>
@@ -303,8 +309,8 @@ export default function Dashboard({ theme }) {
                 note: hasData ? signedPct(model.gainPctTotal) : "",
                 tone: hasData ? gainTone : t.muted,
               },
-              { label: "Cash", value: usd0.format(cash), note: model.total ? pct(cash / model.total) : "", tone: t.heading },
-              { label: "Positions", value: String(model.positions.length), note: "", tone: t.heading },
+              { label: "Cash", value: usd0.format(cash), note: model.total ? pct(cash / model.total) : "", tone: t.num },
+              { label: "Positions", value: String(model.positions.length), note: "", tone: t.num },
               {
                 label: "Largest holding",
                 value: hasData ? model.topName : "None yet",
@@ -316,21 +322,35 @@ export default function Dashboard({ theme }) {
                 <dt className={`label ${t.muted}`}>{item.label}</dt>
                 <dd className={`mt-0.5 text-lg font-medium tabular-nums ${item.tone}`}>
                   {item.value}
-                  {item.note && <span className={`ml-2 text-xs font-normal ${t.muted}`}>{item.note}</span>}
+                  {item.note && <span className={`ml-2 text-xs font-normal ${t.num}`}>{item.note}</span>}
                 </dd>
               </div>
             ))}
           </dl>
+          {hasData && (
+            <div className="md:col-span-2" role="img"
+              aria-label={`Allocation: ${stripe.map((d) => `${d.name} ${pct(d.value / model.total)}`).join(", ")}`}>
+              <div className="flex h-2 gap-0.5 overflow-hidden rounded-full">
+                {stripe.map((d, i) => (
+                  <div key={d.name} title={`${d.name} ${pct(d.value / model.total)}`}
+                    style={{ flexGrow: d.value, backgroundColor: colorFor(d.name, i, t.chart) }} />
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* The books: positions on the left, the journal that produces them on the right. */}
-        <div className="mb-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+        <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2 [&>section]:h-full">
             <Positions t={t} rows={rows} cash={cash} model={model} inputBase={INPUT_BASE} onChanged={reload} />
           </div>
-          <div className="space-y-6">
-            <RecordForm t={t} inputBase={INPUT_BASE} onChanged={reload} />
-            <Activity t={t} refreshKey={riskKey} onChanged={reload} />
+          {/* On wide screens this column takes its height from Positions and Activity scrolls to fit. */}
+          <div className="relative lg:min-h-[30rem]">
+            <div className="flex flex-col gap-6 lg:absolute lg:inset-0">
+              <RecordForm t={t} inputBase={INPUT_BASE} onChanged={reload} />
+              <Activity t={t} refreshKey={riskKey} onChanged={reload} className="flex min-h-0 flex-col lg:flex-1" />
+            </div>
           </div>
         </div>
 
@@ -340,8 +360,8 @@ export default function Dashboard({ theme }) {
               <section className={`${card} lg:col-span-2`}>
                 <h2 className={`title ${t.heading}`}>Size and return</h2>
                 <p className={`mb-4 mt-1 text-xs leading-relaxed ${t.muted}`}>
-                  Each tile's area is the position's share of invested value. Green means it is
-                  worth more than it cost, red less; the stronger the colour, the larger the move.
+                  Each tile's area is the position's share of invested value. Blue means it is
+                  worth more than it cost, rose less; the stronger the colour, the larger the move.
                 </p>
                 <HoldingsTreemap positions={model.positions} dark={resolved === "dark"}
                   format={usd0.format} signedPct={signedPct} t={t} height={344} />
@@ -351,7 +371,7 @@ export default function Dashboard({ theme }) {
                 <div className="mb-4 flex items-center justify-between gap-2">
                   <h2 className={`title ${t.heading}`}>Allocation</h2>
                   <div role="group" aria-label="Group allocation by"
-                    className={`flex rounded-md border p-0.5 ${t.toggleShell}`}>
+                    className={`flex rounded-full border p-0.5 ${t.toggleShell}`}>
                     {[
                       { k: "holdings", label: "Holdings" },
                       { k: "sector", label: "Sectors" },
@@ -387,7 +407,7 @@ export default function Dashboard({ theme }) {
                       </Pie>
                       <Tooltip
                         formatter={(v) => usd0.format(v)}
-                        itemStyle={{ color: t.chart.tooltipText }}
+                        itemStyle={{ color: t.chart.num }}
                         contentStyle={{
                           borderRadius: 6,
                           border: `1px solid ${t.chart.tooltipBorder}`,
@@ -399,7 +419,7 @@ export default function Dashboard({ theme }) {
                     </PieChart>
                   </ResponsiveContainer>
                   <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="font-display text-xl">{usd0.format(model.total)}</span>
+                    <span className={`text-xl font-semibold tracking-tight ${t.num}`}>{usd0.format(model.total)}</span>
                     <span className={`text-xs ${t.muted}`}>total</span>
                   </div>
                 </div>
@@ -409,7 +429,7 @@ export default function Dashboard({ theme }) {
                       <span className="h-2.5 w-2.5 shrink-0 rounded-sm"
                         style={{ backgroundColor: colorFor(d.name, i, t.chart) }} />
                       <span className={`flex-1 truncate ${t.body}`}>{d.name}</span>
-                      <span className={`tabular-nums ${t.muted}`}>{pct(d.value / model.total)}</span>
+                      <span className={`tabular-nums ${t.num}`}>{pct(d.value / model.total)}</span>
                     </li>
                   ))}
                 </ul>
@@ -423,7 +443,7 @@ export default function Dashboard({ theme }) {
             {/* X-ray: AI classification of the holdings */}
             <div id="xray" tabIndex={-1} className="mt-6 outline-none">
               {needsSubscription ? (
-                <div className={`rounded-lg border p-6 text-center transition-colors duration-500 ${t.card}`}>
+                <div className={`rounded-2xl border p-6 text-center transition-colors duration-500 ${t.card}`}>
                   <Lock className={`mx-auto mb-3 h-6 w-6 ${t.muted}`} />
                   <h2 className={`title mb-1 ${t.heading}`}>The X-ray is a paid feature</h2>
                   <p className={`mx-auto mb-4 max-w-sm text-sm ${t.muted}`}>
@@ -431,7 +451,7 @@ export default function Dashboard({ theme }) {
                     written read on your concentration.
                   </p>
                   <button onClick={startCheckout} disabled={billingBusy}
-                    className={`inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium transition disabled:opacity-60 ${t.primaryBtn}`}>
+                    className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition disabled:opacity-60 ${t.primaryBtn}`}>
                     {billingBusy && <Loader2 className="h-4 w-4 animate-spin" />}
                     Subscribe
                   </button>
@@ -447,7 +467,7 @@ export default function Dashboard({ theme }) {
                       </p>
                     </div>
                     <button onClick={runAnalysis} disabled={running}
-                      className={`flex shrink-0 items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition disabled:opacity-60 ${t.primaryBtn}`}>
+                      className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition disabled:opacity-60 ${t.primaryBtn}`}>
                       {running ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin" /> Running the X-ray…
@@ -463,7 +483,7 @@ export default function Dashboard({ theme }) {
               )}
 
               {aiError && (
-                <div role="alert" className={`mt-3 flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${t.errorBox}`}>
+                <div role="alert" className={`mt-3 flex items-start gap-2 rounded-2xl border px-3 py-2 text-sm ${t.errorBox}`}>
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{aiError}</span>
                 </div>
@@ -486,7 +506,7 @@ export default function Dashboard({ theme }) {
                     </ul>
                   </section>
 
-                  <section className={`rounded-lg border p-5 transition-colors duration-500 ${t.riskCard}`}>
+                  <section className={`rounded-2xl border p-5 transition-colors duration-500 ${t.riskCard}`}>
                     <div className={`mb-3 flex items-center gap-2 ${t.riskHead}`}>
                       <AlertTriangle className="h-4 w-4" />
                       <h2 className="title">Concentration and risk</h2>
@@ -506,7 +526,7 @@ export default function Dashboard({ theme }) {
           </>
         )}
 
-        <div className={`mt-8 flex items-start gap-2 rounded-lg border px-4 py-3 text-xs leading-relaxed transition-colors duration-500 ${t.note}`}>
+        <div className={`mt-8 flex items-start gap-2 rounded-2xl border px-4 py-3 text-xs leading-relaxed transition-colors duration-500 ${t.note}`}>
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>
             Motion is an analytics tool, not investment advice. It describes what your portfolio is

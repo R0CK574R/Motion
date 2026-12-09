@@ -52,29 +52,29 @@ export default function AuthScreen({ theme }) {
   }
 
   const inputBase =
-    "w-full rounded-lg border px-3 py-2.5 text-sm transition-colors duration-500 focus:outline-none focus:ring-2";
+    "w-full rounded-2xl border px-3 py-2.5 text-sm transition-colors duration-500 focus:outline-none focus:ring-2";
 
   return (
     <PageShell t={t}>
       <style>{`input::placeholder { color: ${t.placeholder}; }`}</style>
 
       <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
-        <div className={`mb-6 flex items-center justify-between rounded-lg border px-4 py-3 transition-colors duration-500 ${t.plaque}`}>
+        <div className={`mb-6 flex items-center justify-between rounded-2xl border px-4 py-3 transition-colors duration-500 ${t.plaque}`}>
           <div className="flex items-center gap-3">
             <div
-              className={`flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-500 ${t.logo}`}
+              className={`flex h-10 w-10 items-center justify-center rounded-2xl transition-colors duration-500 ${t.logo}`}
             >
               <Aperture className="h-5 w-5" strokeWidth={2.2} />
             </div>
             <div>
-              <h1 className="font-serif text-xl leading-tight">Motion</h1>
+              <h1 className="text-xl font-semibold leading-tight tracking-tight">Motion</h1>
               <p className={`text-sm ${t.plaqueMuted}`}>Portfolio analytics</p>
             </div>
           </div>
           <ThemeToggle mode={mode} setMode={setMode} resolved={resolved} t={t} />
         </div>
 
-        <div className={`rounded-lg border p-6 transition-colors duration-500 ${t.card}`}>
+        <div className={`rounded-2xl border p-6 transition-colors duration-500 ${t.card}`}>
           <h2 className={`title mb-1 text-xl ${t.heading}`}>
             {isRegister ? "Create your account" : "Welcome back"}
           </h2>
@@ -117,7 +117,7 @@ export default function AuthScreen({ theme }) {
 
             {error && (
               <div
-                className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${t.errorBox}`}
+                className={`flex items-start gap-2 rounded-2xl border px-3 py-2 text-sm ${t.errorBox}`}
               >
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{error}</span>
@@ -127,7 +127,7 @@ export default function AuthScreen({ theme }) {
             <button
               type="submit"
               disabled={busy}
-              className={`flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium transition disabled:opacity-60 ${t.primaryBtn}`}
+              className={`flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-sm font-medium transition disabled:opacity-60 ${t.primaryBtn}`}
             >
               {busy && <Loader2 className="h-4 w-4 animate-spin" />}
               {isRegister ? "Create account" : "Sign in"}
@@ -143,7 +143,7 @@ export default function AuthScreen({ theme }) {
           <button
             onClick={launchDemo}
             disabled={demoBusy}
-            className={`flex w-full items-center justify-center gap-2 rounded-lg border py-2.5 text-sm font-medium transition disabled:opacity-60 ${t.ghostBtn}`}
+            className={`flex w-full items-center justify-center gap-2 rounded-full border py-2.5 text-sm font-medium transition disabled:opacity-60 ${t.ghostBtn}`}
           >
             {demoBusy ? (
               <>
@@ -169,7 +169,7 @@ export default function AuthScreen({ theme }) {
           </button>
         </div>
 
-        <p className={`mt-6 rounded-lg border px-4 py-3 text-center text-xs leading-relaxed transition-colors duration-500 ${t.plaque} ${t.plaqueMuted}`}>
+        <p className={`mt-6 rounded-2xl border px-4 py-3 text-center text-xs leading-relaxed transition-colors duration-500 ${t.plaque} ${t.plaqueMuted}`}>
           Motion is an analytics tool, not investment advice. It describes what a
           portfolio is made of and never tells you what to buy, sell or hold.
         </p>

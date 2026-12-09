@@ -24,8 +24,8 @@ const strength = (gainPct) => Math.min(1, Math.abs(gainPct) / CAP);
  * and must not shout over them. Colour says direction, depth says size.
  */
 export function returnColor(gainPct, dark) {
-  const neutral = dark ? "#262626" : "#eceef0";
-  const target = gainPct >= 0 ? (dark ? "#3f9c7d" : "#2f7d62") : dark ? "#c9575f" : "#a3262d";
+  const neutral = dark ? "#1d1830" : "#ece9f8";
+  const target = gainPct >= 0 ? (dark ? "#4aa9e3" : "#3d94cf") : dark ? "#d9567a" : "#c93a5d";
   return mix(neutral, target, 0.14 + 0.5 * strength(gainPct));
 }
 
@@ -57,7 +57,7 @@ export function HoldingsTreemap({ positions, dark, format, signedPct, t, height 
               if (!d) return null;
               return (
                 <div
-                  className="rounded-md border px-3 py-2 text-xs tabular-nums shadow-lg"
+                  className="rounded-xl border px-3 py-2 text-xs tabular-nums shadow-lg"
                   style={{
                     background: t.chart.tooltipBg,
                     borderColor: t.chart.tooltipBorder,
@@ -65,8 +65,8 @@ export function HoldingsTreemap({ positions, dark, format, signedPct, t, height 
                   }}
                 >
                   <div className="font-semibold">{d.name}</div>
-                  <div>{format(d.size)}</div>
-                  <div>
+                  <div className={t.num}>{format(d.size)}</div>
+                  <div className={d.gainPct < 0 ? t.down : t.num}>
                     {signedPct(d.gainPct)}
                   </div>
                 </div>
@@ -85,7 +85,7 @@ function Tile(props) {
   const fill = returnColor(gainPct ?? 0, dark);
   // The tints stay light in the light theme and dark in the dark one, so one
   // text colour per theme keeps every label readable.
-  const text = dark ? "#ffffff" : "#16202c";
+  const text = dark ? "#ffffff" : "#1d1535";
   const showLabel = width > 44 && height > 28;
   const showPct = width > 52 && height > 46;
   return (
@@ -95,9 +95,9 @@ function Tile(props) {
         y={y}
         width={width}
         height={height}
-        rx={3}
+        rx={8}
         fill={fill}
-        stroke={dark ? "#171717" : "#ffffff"}
+        stroke={dark ? "#120f1d" : "#ffffff"}
         strokeWidth={2}
       />
       {showLabel && (
@@ -106,7 +106,7 @@ function Tile(props) {
           y={y + height / 2 - (showPct ? 6 : -4)}
           textAnchor="middle"
           fill={text}
-          fontFamily="IBM Plex Sans, sans-serif"
+          fontFamily="Geist Variable, system-ui, sans-serif"
           fontWeight={600}
           fontSize={Math.min(18, Math.max(11, width / 7))}
         >
@@ -118,9 +118,10 @@ function Tile(props) {
           x={x + width / 2}
           y={y + height / 2 + 14}
           textAnchor="middle"
-          fill={text}
-          fillOpacity={0.85}
-          fontFamily="IBM Plex Sans, sans-serif"
+          fill={dark ? (gainPct < 0 ? "#ff9db4" : "#39ff6a") : text}
+          fillOpacity={dark ? 1 : 0.85}
+          style={dark ? { textShadow: "0 0 8px rgba(57,255,106,0.45)" } : undefined}
+          fontFamily="Geist Variable, system-ui, sans-serif"
           fontSize={11}
         >
           {signedPct(gainPct ?? 0)}

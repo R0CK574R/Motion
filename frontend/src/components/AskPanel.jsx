@@ -113,7 +113,7 @@ export default function AskPanel({ t }) {
 
   if (!status) return null;
 
-  const card = `rounded-lg border p-5 transition-colors duration-500 ${t.card}`;
+  const card = `rounded-2xl border p-5 transition-colors duration-500 ${t.card}`;
   const usable = status.mode === "live" || status.mode === "sample";
 
   return (
@@ -125,7 +125,7 @@ export default function AskPanel({ t }) {
             <h2 className="title">Ask your portfolio</h2>
           </div>
           {status.mode === "sample" && (
-            <span className={`rounded-md border px-2 py-0.5 text-xs ${t.demoBadge}`}>Sample answers</span>
+            <span className={`rounded-xl border px-2 py-0.5 text-xs ${t.demoBadge}`}>Sample answers</span>
           )}
         </div>
 
@@ -169,13 +169,13 @@ export default function AskPanel({ t }) {
                   maxLength={500}
                   placeholder="How much of my risk comes from technology?"
                   aria-label="Your question"
-                  className={`min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm transition-colors duration-500 focus:outline-none focus:ring-2 ${t.input}`}
+                  className={`min-w-0 flex-1 rounded-2xl border px-3 py-2 text-sm transition-colors duration-500 focus:outline-none focus:ring-2 ${t.input}`}
                 />
                 <button
                   type="submit"
                   disabled={!question.trim() || !!busy}
                   aria-label="Ask"
-                  className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition disabled:opacity-40 ${t.primaryBtn}`}
+                  className={`flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition disabled:opacity-40 ${t.primaryBtn}`}
                 >
                   <SendHorizontal className="h-4 w-4" />
                 </button>
@@ -203,7 +203,7 @@ export default function AskPanel({ t }) {
               <button
                 onClick={writeMemo}
                 disabled={!!busy}
-                className={`flex shrink-0 items-center gap-2 rounded-lg border px-3 py-2 text-sm transition disabled:opacity-40 ${t.ghostBtn}`}
+                className={`flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-sm transition disabled:opacity-40 ${t.ghostBtn}`}
               >
                 {busy === "memo" ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
                 Write risk memo
@@ -213,7 +213,7 @@ export default function AskPanel({ t }) {
         )}
 
         {error && (
-          <div role="alert" className={`mt-3 flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${t.errorBox}`}>
+          <div role="alert" className={`mt-3 flex items-start gap-2 rounded-2xl border px-3 py-2 text-sm ${t.errorBox}`}>
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>

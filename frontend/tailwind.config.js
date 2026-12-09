@@ -4,12 +4,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // Interface and every figure in a table: clear, with true tabular numerals.
-        sans: ['"IBM Plex Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
-        // Section headings: a text-weight Caslon that holds up at small sizes.
-        serif: ['"Libre Caslon Text"', "ui-serif", "Georgia", "serif"],
-        // The few large figures: a display Caslon with engraved hairlines.
-        display: ['"Libre Caslon Display"', '"Libre Caslon Text"', "ui-serif", "Georgia", "serif"],
+        // One family for the whole interface; numerals are tabular where it counts.
+        sans: ['"Geist Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ['"Geist Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ['"Geist Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+        // Small captions and column heads.
+        mono: ['"Geist Mono Variable"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
     },
   },

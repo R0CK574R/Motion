@@ -88,7 +88,7 @@ function PriceCell({ row, t, inputBase, onChanged }) {
       disabled={state === "saving"}
       aria-label={`Current price of ${row.ticker}`}
       aria-invalid={state === "error"}
-      className={`w-full text-right tabular-nums ${inputBase} ${t.input}`}
+      className={`w-full text-right tabular-nums ${inputBase} ${t.priceInput}`}
     />
   );
 }
@@ -102,21 +102,21 @@ export function Positions({ t, rows, cash, model, inputBase, onChanged }) {
   const byTicker = new Map((model?.positions || []).map((p) => [p.ticker, p]));
   const invested = rows.reduce((sum, r) => sum + r.shares * r.price, 0);
   const th = `label px-2 pb-2 text-right ${t.faint}`;
-  const td = `px-2 py-2 text-right tabular-nums ${t.body}`;
+  const td = `px-2 py-2 text-right tabular-nums ${t.num}`;
 
   return (
     <section id="positions" tabIndex={-1}
-      className={`rounded-lg border p-5 outline-none transition-colors duration-500 ${t.card}`}>
+      className={`rounded-2xl border p-5 outline-none transition-colors duration-500 ${t.card}`}>
       <h2 className={`title mb-3 ${t.heading}`}>Positions</h2>
 
       {rows.length === 0 ? (
         <>
-          <p className={`rounded-md border border-dashed px-4 py-6 text-center text-sm ${t.rule} ${t.muted}`}>
+          <p className={`rounded-xl border border-dashed px-4 py-6 text-center text-sm ${t.rule} ${t.muted}`}>
             No positions yet. Deposit cash, then record a buy.
           </p>
           <p className={`mt-3 text-sm ${t.muted}`}>
             Cash{" "}
-            <span className={`tabular-nums ${t.body}`} data-testid="cash-balance">{usd2.format(cash)}</span>
+            <span className={`tabular-nums ${t.num}`} data-testid="cash-balance">{usd2.format(cash)}</span>
           </p>
         </>
       ) : (
@@ -173,7 +173,7 @@ export function Positions({ t, rows, cash, model, inputBase, onChanged }) {
               <tr className="total-row">
                 <th scope="row" className={`px-2 py-2 text-left font-semibold ${t.ruleStrong}`}>Total</th>
                 <td className={`hidden sm:table-cell ${t.ruleStrong}`} /><td className={`hidden sm:table-cell ${t.ruleStrong}`} /><td className={t.ruleStrong} />
-                <td className={`px-2 py-2 text-right font-semibold tabular-nums ${t.ruleStrong}`}>
+                <td className={`px-2 py-2 text-right font-semibold tabular-nums ${t.ruleStrong} ${t.num}`}>
                   {usd0.format(invested + cash)}
                 </td>
                 <td className={`hidden sm:table-cell ${t.ruleStrong}`} />
@@ -271,18 +271,18 @@ export function RecordForm({ t, inputBase, onChanged }) {
 
   return (
     <section id="record" tabIndex={-1}
-      className={`rounded-lg border p-5 outline-none transition-colors duration-500 ${t.card}`}>
+      className={`rounded-2xl border p-5 outline-none transition-colors duration-500 ${t.card}`}>
       <h2 className={`title mb-3 ${t.heading}`}>Record a transaction</h2>
       <form onSubmit={submit} className="space-y-3">
         <div role="group" aria-label="Transaction type"
-          className={`flex rounded-lg border p-0.5 transition-colors duration-500 ${t.toggleShell}`}>
+          className={`flex rounded-full border p-0.5 transition-colors duration-500 ${t.toggleShell}`}>
           {TYPES.map((x) => (
             <button
               key={x.key}
               type="button"
               onClick={() => touch(setType)(x.key)}
               aria-pressed={type === x.key}
-              className={`flex-1 rounded-md px-2 py-1.5 text-xs font-medium transition ${
+              className={`flex-1 rounded-xl px-2 py-1.5 text-xs font-medium transition ${
                 type === x.key ? t.toggleActive : t.toggleIdle
               }`}
             >
@@ -321,13 +321,13 @@ export function RecordForm({ t, inputBase, onChanged }) {
         )}
 
         <div className="flex items-center justify-between gap-3">
-          <span className={`tabular-nums text-sm ${t.muted}`}>
+          <span className={`tabular-nums text-sm ${t.num}`}>
             {meta.trade && total > 0 ? `Total ${usd2.format(total)}` : " "}
           </span>
           <button
             type="submit"
             disabled={!ready || busy}
-            className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:opacity-40 ${t.primaryBtn}`}
+            className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition disabled:opacity-40 ${t.primaryBtn}`}
           >
             {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
             Record {meta.label.toLowerCase()}
@@ -335,7 +335,7 @@ export function RecordForm({ t, inputBase, onChanged }) {
         </div>
 
         {error && (
-          <div role="alert" className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${t.errorBox}`}>
+          <div role="alert" className={`flex items-start gap-2 rounded-2xl border px-3 py-2 text-sm ${t.errorBox}`}>
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -353,7 +353,7 @@ export function RecordForm({ t, inputBase, onChanged }) {
 /* ------------------------------------------------------------------ *
  * Activity: the journal, newest first
  * ------------------------------------------------------------------ */
-export function Activity({ t, refreshKey, onChanged }) {
+export function Activity({ t, refreshKey, onChanged, className = "" }) {
   const [transactions, setTransactions] = useState(null);
   const [balanced, setBalanced] = useState(null);
   const [open, setOpen] = useState(null);
@@ -393,7 +393,7 @@ export function Activity({ t, refreshKey, onChanged }) {
 
   return (
     <section id="activity" tabIndex={-1}
-      className={`rounded-lg border p-5 outline-none transition-colors duration-500 ${t.card}`}>
+      className={`rounded-2xl border p-5 outline-none transition-colors duration-500 ${t.card} ${className}`}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <div className={`flex items-center gap-2 ${t.heading}`}>
           <BookOpen className="h-4 w-4" />
@@ -409,7 +409,7 @@ export function Activity({ t, refreshKey, onChanged }) {
       </div>
 
       {error && (
-        <div role="alert" className={`mb-3 flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${t.errorBox}`}>
+        <div role="alert" className={`mb-3 flex items-start gap-2 rounded-2xl border px-3 py-2 text-sm ${t.errorBox}`}>
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -420,18 +420,18 @@ export function Activity({ t, refreshKey, onChanged }) {
         <p className={`text-sm ${t.muted}`}>Nothing recorded yet.</p>
       )}
 
-      <ul className="max-h-[28rem] space-y-1 overflow-y-auto pr-1">
+      <ul className="max-h-[28rem] min-h-0 space-y-2 overflow-y-auto pr-1 lg:max-h-none lg:flex-1">
         {(transactions || []).map((tx) => {
           const effect = cashEffect(tx);
           const isOpen = open === tx.id;
           return (
             <li key={tx.id} className="text-sm">
-              <div className="flex items-center gap-2">
+              <div className="flex items-start gap-2">
                 <button
                   onClick={() => setOpen(isOpen ? null : tx.id)}
                   aria-expanded={isOpen}
                   aria-label={`${isOpen ? "Hide" : "Show"} entries for ${describe(tx)}`}
-                  className={`shrink-0 rounded p-0.5 transition ${t.toggleIdle}`}
+                  className={`mt-0.5 shrink-0 rounded p-0.5 transition ${t.toggleIdle}`}
                 >
                   {isOpen ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
                 </button>
@@ -439,15 +439,17 @@ export function Activity({ t, refreshKey, onChanged }) {
                   <div className={`leading-snug ${tx.reversed ? `line-through ${t.faint}` : t.body}`}>
                     {describe(tx)}
                   </div>
-                  <div className={`text-xs ${t.faint}`}>
-                    {new Date(tx.createdAt).toLocaleString(undefined, {
-                      month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
-                    })}
-                    {tx.reversed && ", reversed"}
+                  <div className={`mt-0.5 flex items-baseline justify-between gap-2 text-xs ${t.faint}`}>
+                    <span className={t.num}>
+                      {new Date(tx.createdAt).toLocaleString(undefined, {
+                        month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
+                      })}
+                      {tx.reversed && ", reversed"}
+                    </span>
+                    <span className={`text-sm tabular-nums ${effect >= 0 ? t.up : t.down}`}>
+                      {signedUsd2(effect)}
+                    </span>
                   </div>
-                </div>
-                <div className={`shrink-0 tabular-nums ${effect >= 0 ? t.up : t.body}`}>
-                  {signedUsd2(effect)}
                 </div>
                 {tx.reversible ? (
                   <button
@@ -455,7 +457,7 @@ export function Activity({ t, refreshKey, onChanged }) {
                     disabled={busyId !== null}
                     title="Reverse this transaction"
                     aria-label={`Reverse: ${describe(tx)}`}
-                    className={`shrink-0 rounded-lg border p-1.5 transition disabled:opacity-40 ${t.ghostBtn}`}
+                    className={`shrink-0 rounded-full border p-1.5 transition disabled:opacity-40 ${t.ghostBtn}`}
                   >
                     {busyId === tx.id
                       ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -475,7 +477,7 @@ export function Activity({ t, refreshKey, onChanged }) {
                       <th className="py-1 text-right font-medium">Credit</th>
                     </tr>
                   </thead>
-                  <tbody className="tabular-nums">
+                  <tbody className={`tabular-nums ${t.num}`}>
                     {tx.entries.map((e, i) => (
                       <tr key={i}>
                         <td className="py-0.5 font-sans">
@@ -498,4 +500,4 @@ export function Activity({ t, refreshKey, onChanged }) {
 }
 
 export const INPUT_BASE =
-  "rounded-md border px-3 py-2 text-sm transition-colors duration-500 focus:outline-none focus:ring-2";
+  "rounded-xl border px-3 py-2 text-sm transition-colors duration-500 focus:outline-none focus:ring-2";

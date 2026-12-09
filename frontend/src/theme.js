@@ -3,130 +3,128 @@ import { useState, useEffect } from "react";
 /* ------------------------------------------------------------------ *
  * Theme tokens
  *
- * Every color in the UI resolves through one of these semantic keys.
- * Adding or retuning a theme means editing this object only — no color
- * classes are hardcoded in the markup.
+ * Every color in the UI resolves through one of these semantic keys, so
+ * retuning a theme means editing this object only.
+ *
+ * Palette: baby blue and grape purple on near-black violet (dark) or
+ * lavender-white (light). Baby blue marks what is selected and what went
+ * up; grape marks the main action. Losses are rose, which stays distinct
+ * from baby blue for every kind of colour vision.
  * ------------------------------------------------------------------ */
+const GLASS_SHADOW = "shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]";
+
 export const THEMES = {
   light: {
-    pageText: "text-neutral-900",
-    pageBg: "bg-gradient-to-b from-neutral-50 to-neutral-100",
-    canvasBg: "#f5f5f5",
+    pageText: "text-[#1d1535]",
+    pageBg: "bg-[#f6f4fd]",
+    canvasBg: "#f6f4fd",
     scheme: "light",
-    // Shader preset in lib/cathedral.js: morning sun on pale limestone.
-    cathedral: "light",
-    // Cards float in front of the carved wall; plaques are frosted glass for
-    // text that would otherwise sit directly on the stone.
-    card: "border-neutral-200 bg-white shadow-[0_10px_28px_-20px_rgba(0,0,0,0.45)]",
-    cardDashed: "border-neutral-300 bg-white shadow-[0_10px_28px_-20px_rgba(0,0,0,0.45)]",
-    // Laid over the stone on data screens so the facade recedes behind the figures.
-    veil: "rgba(245,245,245,0.74)",
-    // Hairlines between rows of a table.
-    rule: "border-neutral-200",
-    ruleStrong: "border-neutral-800",
-    rowHover: "hover:bg-neutral-50",
-    // The one accent: blue-black writing ink. Used for actions and for
-    // "this is the selected thing", never for decoration.
-    accentText: "text-[#1f3350]",
-    plaque: "border-white/70 bg-white/90 backdrop-blur-md shadow-[0_14px_34px_-16px_rgba(0,0,0,0.38)]",
-    // Secondary text on a plaque: one step darker than `muted`, because the
-    // frosted glass can pick up the black window openings behind it.
-    plaqueMuted: "text-neutral-600",
+    // Soft colour behind the page, drawn by Backdrop.
+    glow: { grape: "rgba(130,80,223,0.16)", sky: "rgba(137,207,240,0.32)" },
+    card: "border-[#e3def5] bg-white shadow-[0_1px_2px_rgba(60,30,120,0.05),0_14px_32px_-20px_rgba(60,30,120,0.28)]",
+    cardDashed: "border-[#d3ccec] bg-white",
+    rule: "border-[#ece8f8]",
+    ruleStrong: "border-[#1d1535]",
+    rowHover: "hover:bg-[#f6f4fd]",
+    accentText: "text-[#5a31b0]",
+    plaque: "border-[#e3def5] bg-white/80 backdrop-blur-xl shadow-[0_10px_30px_-18px_rgba(60,30,120,0.3)]",
+    plaqueMuted: "text-[#6a6288]",
     input:
-      "border-neutral-200 bg-white text-neutral-900 focus:border-[#1f3350] focus:ring-[#1f3350]/15",
-    logo: "bg-[#1f3350] text-white",
-    heading: "text-neutral-800",
-    body: "text-neutral-700",
-    muted: "text-neutral-500",
-    faint: "text-neutral-400",
-    primaryBtn: "bg-[#1f3350] text-white hover:bg-[#2a4368]",
-    ghostBtn:
-      "border-neutral-200 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900",
-    toggleShell: "border-neutral-200",
-    toggleActive: "bg-[#1f3350] text-white",
-    toggleIdle: "text-neutral-500 hover:text-neutral-900",
-    toggleLocked: "text-neutral-300",
-    barTrack: "bg-neutral-100",
-    barFill: "bg-[#1f3350]",
-    bullet: "bg-neutral-400",
-    up: "text-emerald-700",
-    // Ledger red: losses are printed in red ink.
-    down: "text-[#a3262d]",
-    deleteIdle: "text-neutral-300 hover:text-rose-500",
-    demoBadge: "border-amber-300 bg-amber-50 text-amber-700",
-    riskCard: "border-amber-200 bg-amber-50",
-    riskHead: "text-amber-800",
-    riskText: "text-amber-900",
-    riskDot: "bg-amber-500",
-    errorBox: "border-rose-200 bg-rose-50 text-rose-700",
-    note: "border-neutral-200 bg-neutral-100 text-neutral-500",
-    placeholder: "#a3a3a3",
-    // Line-art fallback for browsers without WebGL2: one ink colour, opacity
-    // per layer.
-    ornament: { color: "#262626", rose: 0.09, lancet: 0.08, lattice: 0.06, glass: 0.3 },
+      "border-[#ddd7f1] bg-white text-[#1d1535] focus:border-[#6b3fc4] focus:ring-[#6b3fc4]/20",
+    priceInput:
+      "border-transparent bg-[#f6f4fd] text-[#0b8f3a] hover:border-[#ddd7f1] focus:border-[#6b3fc4] focus:bg-white focus:ring-[#6b3fc4]/20",
+    logo: "bg-gradient-to-br from-[#89cff0] to-[#6b3fc4] text-white",
+    heading: "text-[#1d1535]",
+    body: "text-[#3a3254]",
+    muted: "text-[#6a6288]",
+    faint: "text-[#7a7398]",
+    primaryBtn: "bg-[#6b3fc4] text-white hover:bg-[#7b52d1]",
+    ghostBtn: "border-[#ddd7f1] text-[#3a3254] hover:bg-[#f0ecfb] hover:text-[#1d1535]",
+    toggleShell: "border-[#ddd7f1] bg-[#f6f4fd]",
+    toggleActive: "bg-[#6b3fc4] text-white",
+    toggleIdle: "text-[#6a6288] hover:text-[#1d1535]",
+    toggleLocked: "text-[#b9b3d0]",
+    barTrack: "bg-[#ece8f8]",
+    barFill: "bg-[#6b3fc4]",
+    bullet: "bg-[#89cff0]",
+    // Every figure is green; a loss stays rose so it never reads as a gain.
+    num: "text-[#0b8f3a]",
+    up: "text-[#0b8f3a]",
+    down: "text-[#c93a5d]",
+    deleteIdle: "text-[#b9b3d0] hover:text-[#c93a5d]",
+    demoBadge: "border-[#6b3fc4]/25 bg-[#6b3fc4]/[0.07] text-[#54309f]",
+    riskCard: "border-[#6b3fc4]/20 bg-[#6b3fc4]/[0.05]",
+    riskHead: "text-[#54309f]",
+    riskText: "text-[#2d2350]",
+    riskDot: "bg-[#6b3fc4]",
+    errorBox: "border-[#c93a5d]/25 bg-[#c93a5d]/[0.06] text-[#a02a48]",
+    note: "border-[#e3def5] bg-[#efecfa] text-[#6a6288]",
+    placeholder: "#a29bbd",
     chart: {
       stroke: "#ffffff",
       tooltipBg: "#ffffff",
-      tooltipBorder: "#e5e5e5",
-      tooltipText: "#404040",
-      cash: "#c9ced6",
-      other: "#dfe2e7",
-      palette: ["#1f3350", "#3d5a80", "#6f8fb5", "#a3b8d4", "#8c7a52", "#b9a77c", "#5b6470", "#9aa3ad"],
+      tooltipBorder: "#e3def5",
+      tooltipText: "#3a3254",
+      cash: "#d9d4ee",
+      other: "#e7e3f5",
+      num: "#0b8f3a",
+      palette: ["#6b3fc4", "#7cc4ee", "#9a77e0", "#4a9bd6", "#bda6ee", "#2f78b3", "#52308f", "#a9dbf6"],
     },
   },
   dark: {
-    pageText: "text-neutral-200",
-    pageBg: "bg-gradient-to-b from-neutral-900 to-neutral-950",
-    canvasBg: "#0d0d0d",
+    pageText: "text-[#d9d5ea]",
+    pageBg: "bg-[#0a0813]",
+    canvasBg: "#0a0813",
     scheme: "dark",
-    // Shader preset: moonlit silver tracery against dark glass.
-    cathedral: "dark",
-    card: "border-neutral-800 bg-neutral-900 shadow-[0_16px_40px_-14px_rgba(0,0,0,0.9)]",
-    cardDashed: "border-neutral-700 bg-neutral-900 shadow-[0_16px_40px_-14px_rgba(0,0,0,0.9)]",
-    veil: "rgba(13,13,13,0.7)",
-    rule: "border-neutral-800",
-    ruleStrong: "border-neutral-300",
-    rowHover: "hover:bg-neutral-800/50",
-    accentText: "text-[#b7c9e6]",
-    plaque: "border-neutral-700/60 bg-neutral-900/75 backdrop-blur-md shadow-[0_16px_40px_-14px_rgba(0,0,0,0.9)]",
-    plaqueMuted: "text-neutral-400",
+    glow: { grape: "rgba(130,80,223,0.26)", sky: "rgba(137,207,240,0.13)" },
+    card: `border-white/[0.08] bg-[#120f1d] ${GLASS_SHADOW}`,
+    cardDashed: "border-white/15 bg-[#120f1d]",
+    rule: "border-white/[0.07]",
+    ruleStrong: "border-white/40",
+    rowHover: "hover:bg-white/[0.03]",
+    accentText: "text-[#9fd8f7]",
+    plaque: `border-white/10 bg-[#120f1d]/75 backdrop-blur-xl ${GLASS_SHADOW}`,
+    plaqueMuted: "text-[#9b95b5]",
     input:
-      "border-neutral-800 bg-neutral-950 text-neutral-100 focus:border-[#b7c9e6] focus:ring-[#b7c9e6]/20",
-    logo: "bg-[#b7c9e6] text-[#0f1620]",
-    heading: "text-neutral-200",
-    body: "text-neutral-200",
-    muted: "text-neutral-400",
-    faint: "text-neutral-500",
-    primaryBtn: "bg-[#b7c9e6] text-[#0f1620] hover:bg-[#d3dff1]",
-    ghostBtn:
-      "border-neutral-800 text-neutral-300 hover:bg-neutral-800 hover:text-neutral-100",
-    toggleShell: "border-neutral-800",
-    toggleActive: "bg-[#b7c9e6] text-[#0f1620]",
-    toggleIdle: "text-neutral-400 hover:text-neutral-100",
-    toggleLocked: "text-neutral-600",
-    barTrack: "bg-neutral-800",
-    barFill: "bg-[#b7c9e6]",
-    bullet: "bg-neutral-500",
-    up: "text-emerald-400",
-    down: "text-[#f0959b]",
-    deleteIdle: "text-neutral-600 hover:text-rose-400",
-    demoBadge: "border-amber-800 bg-amber-950 text-amber-400",
-    riskCard: "border-amber-900 bg-neutral-900",
-    riskHead: "text-amber-400",
-    riskText: "text-amber-100",
-    riskDot: "bg-amber-500",
-    errorBox: "border-rose-900 bg-neutral-900 text-rose-300",
-    note: "border-neutral-800 bg-neutral-900 text-neutral-400",
-    placeholder: "#525252",
-    ornament: { color: "#e5e5e5", rose: 0.075, lancet: 0.065, lattice: 0.05, glass: 0.3 },
+      "border-white/10 bg-[#0c0a15] text-[#f4f2fb] focus:border-[#9fd8f7] focus:ring-[#9fd8f7]/20",
+    priceInput:
+      "border-transparent bg-white/[0.04] text-[#39ff6a] hover:border-white/15 focus:border-[#9fd8f7] focus:bg-[#0c0a15] focus:ring-[#9fd8f7]/20",
+    logo: "bg-gradient-to-br from-[#9fd8f7] to-[#8250df] text-[#0a0813]",
+    heading: "text-[#f4f2fb]",
+    body: "text-[#d9d5ea]",
+    muted: "text-[#9b95b5]",
+    faint: "text-[#8a84a6]",
+    primaryBtn: "bg-[#7f4fd6] text-white hover:bg-[#9266e0]",
+    ghostBtn: "border-white/10 text-[#d9d5ea] hover:bg-white/[0.06] hover:text-white",
+    toggleShell: "border-white/10 bg-white/[0.03]",
+    toggleActive: "bg-[#9fd8f7] text-[#0a0813]",
+    toggleIdle: "text-[#9b95b5] hover:text-white",
+    toggleLocked: "text-[#5e5879]",
+    barTrack: "bg-white/[0.07]",
+    barFill: "bg-[#9fd8f7]",
+    bullet: "bg-[#9fd8f7]",
+    // Every figure is neon green; a loss is neon rose so it never reads as a gain.
+    num: "text-[#39ff6a] [text-shadow:0_0_8px_rgba(57,255,106,0.55),0_0_22px_rgba(57,255,106,0.25)]",
+    up: "text-[#39ff6a] [text-shadow:0_0_8px_rgba(57,255,106,0.55),0_0_22px_rgba(57,255,106,0.25)]",
+    down: "text-[#ff5c85] [text-shadow:0_0_8px_rgba(255,92,133,0.5),0_0_22px_rgba(255,92,133,0.22)]",
+    deleteIdle: "text-[#5e5879] hover:text-[#ff8fa8]",
+    demoBadge: "border-[#8250df]/40 bg-[#8250df]/10 text-[#d3c0f7]",
+    riskCard: "border-[#8250df]/30 bg-[#8250df]/[0.08]",
+    riskHead: "text-[#d3c0f7]",
+    riskText: "text-[#e6dcfa]",
+    riskDot: "bg-[#a883ec]",
+    errorBox: "border-[#ff8fa8]/30 bg-[#ff8fa8]/10 text-[#ffb3c3]",
+    note: "border-white/[0.07] bg-white/[0.03] text-[#9b95b5]",
+    placeholder: "#6c6687",
     chart: {
-      stroke: "#171717",
-      tooltipBg: "#171717",
-      tooltipBorder: "#262626",
-      tooltipText: "#e5e5e5",
-      cash: "#4a4f57",
-      other: "#3a3d42",
-      palette: ["#b7c9e6", "#8aa5cf", "#5f7fae", "#3f5c88", "#c9b98a", "#9c8a5a", "#9aa3ad", "#6b737d"],
+      stroke: "#120f1d",
+      tooltipBg: "#1a1629",
+      tooltipBorder: "#352e52",
+      tooltipText: "#f4f2fb",
+      cash: "#3a3454",
+      other: "#2c2742",
+      num: "#39ff6a",
+      palette: ["#9fd8f7", "#8250df", "#6fb6e8", "#b99af0", "#4f8fd0", "#d3c0f7", "#5b3fb0", "#c7e8fb"],
     },
   },
 };
@@ -143,8 +141,8 @@ const resolveByClock = (date = new Date()) => {
 };
 
 export function useAdaptiveTheme() {
-  // "auto" follows the clock; "light"/"dark" are explicit user overrides.
-  const [mode, setMode] = useState("auto");
+  // Dark is the default; "auto" follows the clock and "light" is an explicit choice.
+  const [mode, setMode] = useState("dark");
   const [clockTheme, setClockTheme] = useState(() => resolveByClock());
 
   useEffect(() => {
