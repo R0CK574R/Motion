@@ -83,7 +83,7 @@ export default function CommandPalette({ open, onClose, commands, onAsk, t }) {
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className={`w-full max-w-lg overflow-hidden rounded-lg border ${t.card}`}
+        className={`w-full max-w-lg overflow-hidden rounded-2xl border ${t.card}`}
       >
         <div className={`flex items-center gap-3 border-b px-4 ${t.rule}`}>
           <Search className={`h-4 w-4 shrink-0 ${t.faint}`} />
@@ -122,7 +122,7 @@ export default function CommandPalette({ open, onClose, commands, onAsk, t }) {
                   aria-selected={i === active}
                   onMouseMove={() => setActive(i)}
                   onMouseDown={(e) => { e.preventDefault(); run(c); }}
-                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-sm ${
+                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm ${
                     i === active ? t.toggleActive : t.body
                   }`}
                 >

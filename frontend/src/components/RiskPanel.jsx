@@ -18,14 +18,14 @@ function Segmented({ options, value, onChange, label, t }) {
     <div
       role="group"
       aria-label={label}
-      className={`flex rounded-lg border p-0.5 transition-colors duration-500 ${t.toggleShell}`}
+      className={`flex rounded-full border p-0.5 transition-colors duration-500 ${t.toggleShell}`}
     >
       {options.map((o) => (
         <button
           key={o.value}
           onClick={() => onChange(o.value)}
           aria-pressed={value === o.value}
-          className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
+          className={`rounded-xl px-2.5 py-1 text-xs font-medium transition ${
             value === o.value ? t.toggleActive : t.toggleIdle
           }`}
         >
@@ -109,7 +109,7 @@ export default function RiskPanel({ t, refreshKey }) {
     return () => { cancelled = true; };
   }, [confidence, horizon, refreshKey]);
 
-  const card = `rounded-lg border p-5 transition-colors duration-500 ${t.card}`;
+  const card = `rounded-2xl border p-5 transition-colors duration-500 ${t.card}`;
   const tailShare = pct(1 - confidence).replace(".0", "");
   // Bars are scaled to the largest value on show so they use the full track.
   const barScale = risk
@@ -119,7 +119,7 @@ export default function RiskPanel({ t, refreshKey }) {
 
   return (
     <div id="risk" tabIndex={-1} className="mt-6 outline-none">
-      <div className={`mb-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3 ${t.plaque}`}>
+      <div className={`mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 ${t.plaque}`}>
         <div className={`flex items-center gap-2 ${t.heading}`}>
           <Activity className="h-4 w-4" />
           <h2 className="title">Risk</h2>
@@ -239,7 +239,7 @@ export default function RiskPanel({ t, refreshKey }) {
             </div>
           </section>
 
-          <p className={`mt-3 rounded-lg border px-4 py-3 text-xs leading-relaxed ${t.note}`}>
+          <p className={`mt-3 rounded-2xl border px-4 py-3 text-xs leading-relaxed ${t.note}`}>
             Risk figures come from an illustrative one-factor model with rounded long-run
             assumptions for each ticker, not from live market data.
             {risk.positions.some((p) => p.uses_default_assumption) && (

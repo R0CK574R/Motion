@@ -9,7 +9,7 @@ export function ThemeToggle({ mode, setMode, resolved, t }) {
   ];
   return (
     <div
-      className={`flex rounded-lg border p-0.5 transition-colors duration-500 ${t.toggleShell}`}
+      className={`flex rounded-full border p-0.5 transition-colors duration-500 ${t.toggleShell}`}
     >
       {options.map(({ key, Icon, label }) => (
         <button
@@ -18,7 +18,7 @@ export function ThemeToggle({ mode, setMode, resolved, t }) {
           title={label}
           aria-label={label}
           aria-pressed={mode === key}
-          className={`rounded-md p-1.5 transition ${
+          className={`rounded-xl p-1.5 transition ${
             mode === key ? t.toggleActive : t.toggleIdle
           }`}
         >
@@ -31,9 +31,9 @@ export function ThemeToggle({ mode, setMode, resolved, t }) {
 
 export function StatTile({ label, value, tone, t }) {
   return (
-    <div className={`rounded-lg border p-4 transition-colors duration-500 ${t.card}`}>
+    <div className={`rounded-2xl border p-4 transition-colors duration-500 ${t.card}`}>
       <div className={`label ${t.muted}`}>{label}</div>
-      <div className={`mt-1 font-display text-2xl leading-tight ${tone}`}>{value}</div>
+      <div className={`mt-1 text-2xl font-semibold leading-tight tracking-tight tabular-nums ${tone}`}>{value}</div>
     </div>
   );
 }

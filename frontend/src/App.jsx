@@ -5,7 +5,6 @@ import { useAdaptiveTheme } from "./theme.js";
 import AuthScreen from "./components/AuthScreen.jsx";
 import Dashboard from "./components/Dashboard.jsx";
 import { Backdrop, PageShell } from "./components/Backdrop.jsx";
-import { Intro } from "./components/Intro.jsx";
 
 const POLL_ATTEMPTS = 6;
 const POLL_DELAY_MS = 1500;
@@ -77,14 +76,12 @@ function Shell() {
     screen = <Dashboard theme={theme} />;
   }
 
-  // The backdrop lives here, outside the screens, so switching screens never
-  // tears down and re-creates its WebGL context. The intro sits above it all
-  // and removes itself once it has played.
+  // The backdrop lives here, outside the screens, so it never flickers when
+  // one screen replaces another.
   return (
     <>
       <Backdrop t={t} />
       {screen}
-      <Intro t={t} />
     </>
   );
 }
